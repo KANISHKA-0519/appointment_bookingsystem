@@ -8,8 +8,14 @@ const Appointment = require('./models/Appointment');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Allow frontend URL from environment variable
+const allowedOrigins = [
+  'http://localhost:3000',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-  origin: ['http://localhost:3000', 'https://your-vercel-app.vercel.app'],
+  origin: allowedOrigins,
   credentials: true
 }));
 app.use(express.json());
